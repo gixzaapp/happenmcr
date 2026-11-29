@@ -134,9 +134,18 @@ router.get("/date/:ymd", async (req, res) => {
       return;
     }
 
+    // Include multi-day events that overlap this London day, not only those starting on it.
     const data = await listEvents({
       ...LISTING_ACTIVE,
-      startTime: { gte: range.start, lte: range.end },
+      AND: [
+        { startTime: { lte: range.end } },
+        {
+          OR: [
+            { endTime: { gte: range.start } },
+            { endTime: null, startTime: { gte: range.start } },
+          ],
+        },
+      ],
     });
     const body: ApiResponse<EventDto[]> = { data };
     res.json(body);
