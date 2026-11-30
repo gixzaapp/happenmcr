@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildEventPath, type Event } from "@happenmcr/types";
 import { trackEvent } from "@/components/analytics";
 import { EventSymbolicPoster } from "@/components/events/EventSymbolicPoster";
+import { eventMediaPath } from "@/lib/event-media-path";
 import { formatEventDate } from "@/lib/format";
 import { shouldUseSymbolicEventImage } from "@/lib/source";
 
@@ -175,9 +176,10 @@ export function HappeningToday({ events }: HappeningTodayProps) {
                         />
                       ) : (
                         <Image
-                          src={event.image_url}
+                          src={eventMediaPath(event.id, "card")}
                           alt=""
                           fill
+                          unoptimized
                           loading="lazy"
                           sizes="64px"
                           className="object-cover"

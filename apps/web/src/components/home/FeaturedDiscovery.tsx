@@ -2,6 +2,7 @@ import Image from "next/image";
 import { buildEventPath, type Event } from "@happenmcr/types";
 import { TrackedLink } from "@/components/analytics";
 import { EventSymbolicPoster } from "@/components/events/EventSymbolicPoster";
+import { eventMediaPath } from "@/lib/event-media-path";
 import { formatEventDate } from "@/lib/format";
 import { shouldUseSymbolicEventImage } from "@/lib/source";
 
@@ -71,11 +72,13 @@ export function FeaturedDiscovery({ events = [] }: FeaturedDiscoveryProps) {
             <>
               <Image
                 src={
-                  featured.image_url ||
-                  "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1400&q=80"
+                  featured.image_url
+                    ? eventMediaPath(featured.id, "hero")
+                    : "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1400&q=80"
                 }
                 alt=""
                 fill
+                unoptimized={Boolean(featured.image_url)}
                 loading="lazy"
                 sizes="(max-width: 768px) 100vw, 66vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -144,11 +147,13 @@ export function FeaturedDiscovery({ events = [] }: FeaturedDiscoveryProps) {
                   ) : (
                     <Image
                       src={
-                        event.image_url ||
-                        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
+                        event.image_url
+                          ? eventMediaPath(event.id, "card")
+                          : "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80"
                       }
                       alt=""
                       fill
+                      unoptimized={Boolean(event.image_url)}
                       loading="lazy"
                       sizes="33vw"
                       className={`object-cover transition-transform duration-500 group-hover:scale-110 ${

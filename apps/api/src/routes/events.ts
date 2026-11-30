@@ -134,9 +134,18 @@ router.get("/date/:ymd", async (req, res) => {
       return;
     }
 
+    // Everything lists on its start day. Community (organiser-entered) events
+    // also list on every later day they run — scraped/API end dates are unreliable.
     const data = await listEvents({
       ...LISTING_ACTIVE,
-      startTime: { gte: range.start, lte: range.end },
+      OR: [
+        { startTime: { gte: range.start, lte: range.end } },
+        {
+          source: "community",
+          startTime: { lt: range.start },
+          endTime: { gte: range.start },
+        },
+      ],
     });
     const body: ApiResponse<EventDto[]> = { data };
     res.json(body);

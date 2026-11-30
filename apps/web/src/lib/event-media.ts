@@ -60,10 +60,4 @@ export async function fetchResizedEventImage(
   return { body: output, contentType: "image/jpeg" };
 }
 
-/** Public path for an already-resized event image. */
-export function eventMediaPath(
-  eventId: string,
-  variant: EventImageVariant = "hero",
-): string {
-  return `/media/event/${encodeURIComponent(eventId)}?v=${variant}`;
-}
+export { eventMediaPath } from "./event-media-path";
