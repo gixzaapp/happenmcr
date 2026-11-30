@@ -71,13 +71,13 @@ export default async function VisitorCountPage() {
       }}
     >
       <div style={{ textAlign: "center" }}>
-        <p style={{ opacity: 0.6, marginBottom: 8 }}>unique browsers today (JS)</p>
+        <p style={{ opacity: 0.6, marginBottom: 8 }}>unique human visitors today</p>
         <p style={{ fontSize: "4rem", margin: 0, fontWeight: 700 }}>
           {stats ? stats.uniqueToday.toLocaleString("en-GB") : "—"}
         </p>
         <p style={{ opacity: 0.45, marginTop: 16, fontSize: "0.95rem" }}>
           {stats
-            ? `${stats.day} · lifetime visitor-days ${stats.uniqueTotal.toLocaleString("en-GB")}`
+            ? `${stats.day} · human visitor-days since filtering began ${stats.uniqueTotal.toLocaleString("en-GB")}`
             : "unavailable"}
         </p>
       </div>

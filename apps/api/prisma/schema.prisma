@@ -59,6 +59,19 @@ model DailyUniqueStat {
   @@map("daily_unique_stats")
 }
 
+/**
+ * Human-only unique visitors per Europe/London day.
+ * Counted only after a trusted interaction + dwell (see UniqueVisitBeacon and
+ * POST /stats/unique-visit). `daily_unique_stats` is the legacy, bot-inflated table.
+ */
+model DailyHumanStat {
+  day       String   @id
+  count     Int      @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("daily_human_stats")
+}
+
 /** Email reminder for one event. Address stored encrypted, same as the newsletter. */
 model EventReminder {
   id             String    @id @default(cuid())
