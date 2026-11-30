@@ -92,6 +92,7 @@ model EventSubmission {
   id                  String    @id @default(cuid())
   title               String
   startTime           DateTime  @map("start_time")
+  endTime             DateTime? @map("end_time")
   venueName           String    @map("venue_name")
   description         String
   category            String   @default("Other")

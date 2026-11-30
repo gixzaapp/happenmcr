@@ -43,6 +43,16 @@ function parseStartTime(value: unknown): Date | null {
   return parseLondonDateTime(value);
 }
 
+/** Optional end; blank means a single start time. Returns undefined when invalid. */
+function parseEndTime(value: unknown): Date | null | undefined {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== "string" || !value.trim()) return null;
+  return parseLondonDateTime(value) ?? undefined;
+}
+
+/** Date pages list organiser events on every day they run, so keep ranges sane. */
+const MAX_EVENT_SPAN_DAYS = 31;
+
 function parseIsFree(value: unknown): boolean {
   return value === true || value === "true";
 }
@@ -94,6 +104,7 @@ router.post("/", (req, res, next) => {
     const ticketUrlRaw = trimString(body.ticketUrl, 2000);
     const contactEmail = trimString(body.contactEmail, 254)?.toLowerCase();
     const startTime = parseStartTime(body.startTime);
+    const endTime = parseEndTime(body.endTime);
     const isFree = parseIsFree(body.isFree);
 
     if (!title) {
@@ -103,6 +114,26 @@ router.post("/", (req, res, next) => {
     if (!startTime) {
       res.status(400).json({ error: "A valid start date and time is required." });
       return;
+    }
+    if (endTime === undefined) {
+      res.status(400).json({ error: "The end date and time is not valid." });
+      return;
+    }
+    if (endTime) {
+      if (endTime.getTime() <= startTime.getTime()) {
+        res.status(400).json({
+          error: "The end date and time must be after the start.",
+        });
+        return;
+      }
+      const spanDays =
+        (endTime.getTime() - startTime.getTime()) / (24 * 60 * 60 * 1000);
+      if (spanDays > MAX_EVENT_SPAN_DAYS) {
+        res.status(400).json({
+          error: `Events can run for up to ${MAX_EVENT_SPAN_DAYS} days. Please shorten the date range.`,
+        });
+        return;
+      }
     }
     if (!venueName) {
       res.status(400).json({ error: "Venue is required." });
@@ -169,6 +200,7 @@ router.post("/", (req, res, next) => {
       data: {
         title,
         startTime,
+        endTime,
         venueName,
         description,
         category,
@@ -187,6 +219,7 @@ router.post("/", (req, res, next) => {
         id: submission.id,
         title,
         startTime,
+        endTime,
         venueName,
         description,
         category,

@@ -27,7 +27,9 @@ export function buildSubmissionBlocks(
   state: "pending" | "approved" | "rejected" = "pending",
   reviewer?: string,
 ): { text: string; blocks: unknown[] } {
-  const when = formatWhen(submission.startTime);
+  const when = submission.endTime
+    ? `${formatWhen(submission.startTime)} to ${formatWhen(submission.endTime)}`
+    : formatWhen(submission.startTime);
   const pricing = submission.isFree ? "Free" : "Paid";
   const statusLine =
     state === "pending"

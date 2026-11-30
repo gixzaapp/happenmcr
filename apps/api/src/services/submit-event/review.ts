@@ -52,6 +52,7 @@ export async function approveSubmission(
         title: submission.title,
         description: submission.description,
         startTime: submission.startTime,
+        endTime: submission.endTime,
         venueName: campus?.venueName ?? submission.venueName,
         venueAddress: campus?.venueAddress ?? null,
         category: submission.category,

@@ -15,6 +15,7 @@ type Pricing = "free" | "paid";
 type FormState = {
   title: string;
   startTime: string;
+  endTime: string;
   venueName: string;
   description: string;
   category: string;
@@ -27,6 +28,7 @@ type FormState = {
 const EMPTY: FormState = {
   title: "",
   startTime: "",
+  endTime: "",
   venueName: "",
   description: "",
   category: "",
@@ -127,6 +129,15 @@ export function SubmitEventForm() {
       return;
     }
 
+    const endTime = form.endTime.trim();
+    if (endTime && endTime <= form.startTime.trim()) {
+      setStatus({
+        type: "error",
+        message: "The end date and time must be after the start.",
+      });
+      return;
+    }
+
     const isFree = form.pricing === "free";
     const payload = new FormData();
     payload.set("title", form.title);
@@ -134,6 +145,9 @@ export function SubmitEventForm() {
       "startTime",
       form.startTime.trim(),
     );
+    if (endTime) {
+      payload.set("endTime", endTime);
+    }
     payload.set("venueName", form.venueName);
     payload.set("description", form.description);
     payload.set("category", form.category);
@@ -249,6 +263,30 @@ export function SubmitEventForm() {
         />
         <p className="mt-1.5 text-xs text-secondary">
           Use Manchester / UK local time.
+        </p>
+      </div>
+
+      <div>
+        <label
+          htmlFor="event-end"
+          className="mb-2 block text-sm font-semibold text-industrial-black"
+        >
+          End date &amp; time{" "}
+          <span className="font-normal text-secondary">(optional)</span>
+        </label>
+        <input
+          id="event-end"
+          name="endTime"
+          type="datetime-local"
+          min={form.startTime || undefined}
+          value={form.endTime}
+          disabled={disabled}
+          onChange={(e) => update("endTime", e.target.value)}
+          className={fieldClass}
+        />
+        <p className="mt-1.5 text-xs text-secondary">
+          For events that run over several days, set when the last session
+          ends (up to 31 days). Your event will be listed on every day it runs.
         </p>
       </div>
 

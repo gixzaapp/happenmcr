@@ -4,6 +4,7 @@ export type SubmissionNotifyInput = {
   id: string;
   title: string;
   startTime: Date;
+  endTime?: Date | null;
   venueName: string;
   description: string;
   category: string;
@@ -52,11 +53,15 @@ export async function notifyEventSubmission(
     return null;
   }
 
-  const when = input.startTime.toLocaleString("en-GB", {
-    timeZone: "Europe/London",
-    dateStyle: "full",
-    timeStyle: "short",
-  });
+  const formatWhen = (date: Date) =>
+    date.toLocaleString("en-GB", {
+      timeZone: "Europe/London",
+      dateStyle: "full",
+      timeStyle: "short",
+    });
+  const when = input.endTime
+    ? `${formatWhen(input.startTime)} to ${formatWhen(input.endTime)}`
+    : formatWhen(input.startTime);
   const pricingLabel = input.isFree ? "Free" : "Paid";
   const urlLabel = input.isFree ? "Event page" : "Tickets";
   const urlLine = input.ticketUrl
