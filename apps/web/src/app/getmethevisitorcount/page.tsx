@@ -23,6 +23,7 @@ type VisitorStats = {
   day: string;
   uniqueToday: number;
   uniqueTotal: number;
+  legacyUniqueTotal: number;
 };
 
 async function getVisitorStats(): Promise<VisitorStats | null> {
@@ -36,11 +37,13 @@ async function getVisitorStats(): Promise<VisitorStats | null> {
         day?: string;
         uniqueToday?: number;
         uniqueTotal?: number;
+        legacyUniqueTotal?: number;
       };
     };
     if (
       typeof body.data?.uniqueToday !== "number" ||
       typeof body.data?.uniqueTotal !== "number" ||
+      typeof body.data?.legacyUniqueTotal !== "number" ||
       typeof body.data?.day !== "string"
     ) {
       return null;
@@ -49,11 +52,14 @@ async function getVisitorStats(): Promise<VisitorStats | null> {
       day: body.data.day,
       uniqueToday: body.data.uniqueToday,
       uniqueTotal: body.data.uniqueTotal,
+      legacyUniqueTotal: body.data.legacyUniqueTotal,
     };
   } catch {
     return null;
   }
 }
+
+const fmt = (n: number) => n.toLocaleString("en-GB");
 
 export default async function VisitorCountPage() {
   const stats = await getVisitorStats();
@@ -71,14 +77,30 @@ export default async function VisitorCountPage() {
       }}
     >
       <div style={{ textAlign: "center" }}>
-        <p style={{ opacity: 0.6, marginBottom: 8 }}>unique human visitors today</p>
-        <p style={{ fontSize: "4rem", margin: 0, fontWeight: 700 }}>
-          {stats ? stats.uniqueToday.toLocaleString("en-GB") : "—"}
+        <p style={{ opacity: 0.6, marginBottom: 8 }}>
+          unique human visitors today
         </p>
+        <p style={{ fontSize: "4rem", margin: 0, fontWeight: 700 }}>
+          {stats ? fmt(stats.uniqueToday) : "—"}
+        </p>
+
+        <div style={{ marginTop: 32, lineHeight: 1.8 }}>
+          <p style={{ margin: 0 }}>
+            <span style={{ opacity: 0.6 }}>human visitors till date </span>
+            <strong>{stats ? fmt(stats.uniqueTotal) : "—"}</strong>
+            <span style={{ opacity: 0.45 }}>
+              {" "}
+              (since {stats ? "human counting began" : "—"})
+            </span>
+          </p>
+          <p style={{ margin: 0 }}>
+            <span style={{ opacity: 0.6 }}>all-time total (old counter, includes bots) </span>
+            <strong>{stats ? fmt(stats.legacyUniqueTotal) : "—"}</strong>
+          </p>
+        </div>
+
         <p style={{ opacity: 0.45, marginTop: 16, fontSize: "0.95rem" }}>
-          {stats
-            ? `${stats.day} · human visitor-days since filtering began ${stats.uniqueTotal.toLocaleString("en-GB")}`
-            : "unavailable"}
+          {stats ? stats.day : "unavailable"}
         </p>
       </div>
     </main>

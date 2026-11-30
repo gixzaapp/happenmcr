@@ -142,10 +142,11 @@ router.post("/unique-visit", async (req, res) => {
 router.get("/visitors", async (_req, res) => {
   try {
     const day = londonYmd();
-    const [stat, today, totals] = await Promise.all([
+    const [stat, today, totals, legacy] = await Promise.all([
       ensureSiteStat(),
       prisma.dailyHumanStat.findUnique({ where: { day } }),
       prisma.dailyHumanStat.aggregate({ _sum: { count: true } }),
+      prisma.dailyUniqueStat.aggregate({ _sum: { count: true } }),
     ]);
 
     res.json({
@@ -153,6 +154,8 @@ router.get("/visitors", async (_req, res) => {
         day,
         uniqueToday: today?.count ?? 0,
         uniqueTotal: totals._sum.count ?? 0,
+        /** Old all-time counter (daily_unique_stats). Counted bots too; not human-only. */
+        legacyUniqueTotal: legacy._sum.count ?? 0,
         /** Legacy raw pageview counter (no longer incremented by middleware). */
         pageviews: stat.pageviews,
         updatedAt: (today?.updatedAt ?? stat.updatedAt).toISOString(),
