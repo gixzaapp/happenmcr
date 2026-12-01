@@ -3,6 +3,7 @@ import { buildEventPath, getEventCategory, type Event } from "@happenmcr/types";
 import { getAllEvents, listIndexableCategories, listIndexableVenues } from "@/lib/api";
 import { getSiteUrl } from "@/lib/config";
 import {
+  effectiveEventEndMs,
   MIN_DATE_EVENTS_FOR_INDEX,
   shouldIndexEventPage,
 } from "@/lib/event-indexability";
@@ -225,9 +226,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const eventPages: MetadataRoute.Sitemap = events
     .filter((event) => {
       if (!shouldIndexEventPage(event, generatedAt)) return false;
-      const endMs = event.end_time
-        ? new Date(event.end_time).getTime()
-        : new Date(event.start_time).getTime();
+      const endMs = effectiveEventEndMs(event);
       return Number.isFinite(endMs) && endMs >= retentionCutoff;
     })
     .map((event) => {

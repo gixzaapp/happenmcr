@@ -241,8 +241,16 @@ export type VenueInfo = {
   count: number;
 };
 
+/**
+ * Venue hubs are not indexed: they are a count line plus scraped listings, with
+ * no original copy (AdSense "low value content"). Flip this only when each
+ * venue has written copy. Pages still render on demand, with noindex.
+ */
+export const VENUE_HUBS_INDEXABLE = false;
+
 /** Venues with enough listings to earn an indexed hub page. */
 export function listIndexableVenues(events: Event[]): VenueInfo[] {
+  if (!VENUE_HUBS_INDEXABLE) return [];
   const bySlug = new Map<string, VenueInfo>();
 
   for (const event of events) {
@@ -264,7 +272,7 @@ export function listIndexableVenues(events: Event[]): VenueInfo[] {
 }
 
 export function isIndexableVenue(eventCount: number): boolean {
-  return eventCount >= MIN_VENUE_EVENTS_FOR_INDEX;
+  return VENUE_HUBS_INDEXABLE && eventCount >= MIN_VENUE_EVENTS_FOR_INDEX;
 }
 
 /** Soonest upcoming events within the next few days. */
