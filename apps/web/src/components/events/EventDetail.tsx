@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { Event } from "@happenmcr/types";
 import { buildCategoryPath, buildVenuePath } from "@happenmcr/types";
 import { eventImageAlt } from "@/lib/a11y";
-import { eventMediaPath } from "@/lib/event-media";
 import {
   buildEventFallbackCopy,
   isThinEventDescription,
@@ -43,13 +42,12 @@ export function EventDetail({ event }: EventDetailProps) {
     event.source,
     event.image_url,
   );
-  const heroSrc = event.image_url
-    ? eventMediaPath(event.id, "hero")
-    : null;
+  // Use the original upload for the event hero — no /media resize/recompress.
+  const heroSrc = event.image_url || null;
 
   return (
     <article>
-      <div className="relative aspect-[21/9] min-h-[240px] w-full overflow-hidden bg-industrial-black sm:min-h-[320px]">
+      <div className="relative aspect-[16/9] min-h-[240px] w-full overflow-hidden bg-industrial-black sm:min-h-[320px]">
         {useSymbolic ? (
           <EventSymbolicPoster
             title={event.title}

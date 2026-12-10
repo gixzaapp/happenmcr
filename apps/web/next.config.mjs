@@ -6,6 +6,8 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 /** CDN hosts seen in production event images (+ marketing Unsplash). */
 const EVENT_IMAGE_HOSTS = [
+  "happenmcr.com",
+  "www.happenmcr.com",
   "images.unsplash.com",
   "cdn.pixabay.com",
   "s1.ticketm.net",
