@@ -30,6 +30,8 @@ model Event {
   customIntro  String?  @map("custom_intro") @db.Text
   /** Optional local tip (transport, neighbourhood). */
   localTip     String?  @map("local_tip") @db.Text
+  /** Set when an editor changes listing fields; re-ingest keeps those fields. */
+  manualEditAt DateTime? @map("manual_edit_at")
   createdAt    DateTime @default(now()) @map("created_at")
   updatedAt    DateTime @updatedAt @map("updated_at")
   reminders    EventReminder[]

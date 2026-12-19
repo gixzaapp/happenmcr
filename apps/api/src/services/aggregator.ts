@@ -240,6 +240,13 @@ async function applyPreservedFields(
     status: string;
     customIntro?: string | null;
     localTip?: string | null;
+    manualEditAt?: Date | null;
+    title?: string;
+    description?: string | null;
+    startTime?: Date;
+    endTime?: Date | null;
+    venueName?: string | null;
+    venueAddress?: string | null;
   },
   event: NormalisedEvent,
 ): Promise<Prisma.EventUpdateInput> {
@@ -252,6 +259,16 @@ async function applyPreservedFields(
   };
   if (existing.imageUrl && isStockImageUrl(existing.imageUrl)) {
     data.imageUrl = existing.imageUrl;
+  }
+  // Slack / ops edits of listing fields must survive the next ingest.
+  if (existing.manualEditAt) {
+    if (existing.title) data.title = existing.title;
+    data.description = existing.description ?? null;
+    if (existing.startTime) data.startTime = existing.startTime;
+    data.endTime = existing.endTime ?? null;
+    data.venueName = existing.venueName ?? null;
+    data.venueAddress = existing.venueAddress ?? null;
+    if (existing.imageUrl) data.imageUrl = existing.imageUrl;
   }
   return data;
 }
@@ -268,6 +285,9 @@ async function findCrossSourceDuplicate(
   description: string | null;
   customIntro: string | null;
   localTip: string | null;
+  manualEditAt: Date | null;
+  endTime: Date | null;
+  venueAddress: string | null;
 } | null> {
   const startTime =
     event.startTime instanceof Date
@@ -296,6 +316,9 @@ async function findCrossSourceDuplicate(
       description: true,
       customIntro: true,
       localTip: true,
+      manualEditAt: true,
+      endTime: true,
+      venueAddress: true,
     },
   });
 
@@ -370,6 +393,13 @@ async function upsertNormalisedEvent(
         status: true,
         customIntro: true,
         localTip: true,
+        manualEditAt: true,
+        title: true,
+        description: true,
+        startTime: true,
+        endTime: true,
+        venueName: true,
+        venueAddress: true,
       },
     });
 

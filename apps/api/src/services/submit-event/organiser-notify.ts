@@ -59,6 +59,8 @@ Good news — “${title}” has been approved and is now listed on HappenMCR.
 View it here:
 ${eventUrl}
 
+If the title, venue, address, date, time, description, or image changes after listing, it is the organiser’s responsibility to tell us so we can update the event.
+
 Thanks for sharing what’s on in Manchester.
 — HappenMCR
 `,
@@ -67,6 +69,7 @@ Thanks for sharing what’s on in Manchester.
   <p>Hi,</p>
   <p>Good news — <strong>${escapeHtml(title)}</strong> has been approved and is now listed on HappenMCR.</p>
   <p><a href="${escapeHtml(eventUrl)}">View your event</a></p>
+  <p>If the title, venue, address, date, time, description, or image changes after listing, it is the organiser’s responsibility to tell us so we can update the event.</p>
   <p>Thanks for sharing what’s on in Manchester.<br/>— HappenMCR</p>
 </body></html>`,
       });

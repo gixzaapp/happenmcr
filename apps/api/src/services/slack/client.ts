@@ -118,6 +118,26 @@ export async function updateSlackMessage(input: {
   });
 }
 
+export async function openSlackView(input: {
+  triggerId: string;
+  view: Record<string, unknown>;
+}): Promise<void> {
+  await slackApi("views.open", {
+    trigger_id: input.triggerId,
+    view: input.view,
+  });
+}
+
+export async function postSlackChannelMessage(input: {
+  channel: string;
+  text: string;
+}): Promise<void> {
+  await slackApi("chat.postMessage", {
+    channel: input.channel,
+    text: input.text,
+  });
+}
+
 /** Slack interactive response_url (no bot token needed). */
 export async function postSlackResponseUrl(
   responseUrl: string,

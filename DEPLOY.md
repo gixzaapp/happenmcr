@@ -297,6 +297,28 @@ EVENT_ID=... STATUS=postponed pnpm set-event-status
 
 Postponed/cancelled events stay on their detail page with a badge, are hidden from Today / Weekend / Free / date / category browse lists, and keep that status across re-ingest.
 
+### Edit an event from Slack
+
+After deploy, add a slash command on the existing Slack app:
+
+- Command: `/happen-event`
+- Request URL: `https://happenmcr.com/api/slack/commands`
+- Short description: `Edit a HappenMCR event`
+
+In `apps/api/.env`, set `SLACK_EVENT_EDITOR_IDS` to the Slack member IDs allowed to edit (comma-separated). Restart the API after changing env:
+
+```bash
+pm2 restart happenmcr-api --update-env
+```
+
+Then in Slack:
+
+```text
+/happen-event https://happenmcr.com/events/your-event-slug-EVENTID
+```
+
+The modal updates title, venue, address, UK start/end, status, description, and image URL. Saved edits are kept on the next ingest.
+
 ### One-off event intro (unique HappenMCR copy)
 
 ```bash

@@ -36,9 +36,9 @@ const port = Number(process.env.PORT) || 4000;
 
 app.use(cors());
 
-// Slack interactions need the raw body for signature verification.
+// Slack commands and interactions need the raw body for signature verification.
 app.use(
-  "/slack/interactions",
+  "/slack",
   express.urlencoded({
     extended: true,
     type: "application/x-www-form-urlencoded",
